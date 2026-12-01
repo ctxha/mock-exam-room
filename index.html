@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+  /><meta name="referrer" content="no-referrer" /><meta
+    name="theme-color"
+    content="#153f36"
+  /><title>模考室 · 在线答题</title>
+  <link rel="stylesheet" href="./style.css" />
+  <body>
+    <svg hidden xmlns="http://www.w3.org/2000/svg">
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M3 5q5-2 9 1 4-3 9-1v13q-5-2-9 1-4-3-9-1zM12 6v13" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="upload" viewBox="0 0 24 24">
+        <path
+          d="M12 15V3m-4 4 4-4 4 4M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"
+        />
+      </symbol>
+      <symbol id="flag" viewBox="0 0 24 24">
+        <path d="M5 21V4q3-2 7 0t7 0v10q-3 2-7 0t-7 0" />
+      </symbol>
+    </svg>
+    <header class="brandbar">
+      <div class="shell bar">
+        <div class="brand">
+          <span class="logo"
+            ><svg class="icon"><use href="#book" /></svg></span
+          >模考室
+        </div>
+        <button id="importBtn" class="withicon">
+          <svg class="icon"><use href="#upload" /></svg>导入试卷
+        </button>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="hero">
+        <small>个人模拟考场</small>
+        <h1 id="title"></h1>
+        <div id="meta" class="meta"></div>
+        <div class="art" aria-hidden="true">
+          <div class="sheet"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </section>
+      <div id="result" class="result" hidden></div>
+      <div class="layout">
+        <section class="card question">
+          <div class="row">
+            <div>
+              <span class="qnum" id="number"></span>　<span
+                class="tag"
+                id="type"
+              ></span>
+            </div>
+            <button id="flagBtn" class="flag withicon"></button>
+          </div>
+          <h2 id="prompt" tabindex="-1"></h2>
+          <div class="choices" id="choices"></div>
+          <div id="review" class="review" hidden></div>
+          <div class="nav row">
+            <button id="prev">上一题</button
+            ><button id="next" class="primary">下一题</button>
+          </div>
+        </section>
+        <aside class="card side">
+          <div class="timer">
+            <span class="withicon"
+              ><svg class="icon"><use href="#clock" /></svg>剩余时间</span
+            ><strong id="time"></strong>
+          </div>
+          <div class="row">
+            <h3>答题卡</h3>
+            <span class="secondary" id="count"></span>
+          </div>
+          <div class="progress"><i id="bar"></i></div>
+          <div class="grid" id="grid"></div>
+          <div class="legend">
+            <span><i class="dot"></i>未答</span
+            ><span><i class="dot filled"></i>已答</span
+            ><span><i class="dot gold"></i>已标记</span>
+          </div>
+          <button class="wide primary" id="submit"></button>
+          <p id="save" class="status" role="status"></p>
+          <button id="clearData" class="clear-data">清除本机考试记录</button>
+        </aside>
+      </div>
+    </main>
+    <dialog id="dialog">
+      <h3 id="dialogTitle"></h3>
+      <div id="dialogBody"></div>
+      <div class="actions">
+        <button id="cancel">取消</button
+        ><button class="primary" id="confirm"></button>
+      </div>
+    </dialog>
+    <script src="./exam.js"></script>
+  </body>
+</html>

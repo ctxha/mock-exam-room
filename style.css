@@ -534,3 +534,5 @@ dialog p {
   border: 0;
   text-decoration: underline;
 }
+
+.drill-actions{display:flex;align-items:center;gap:8px}.drill{width:min(740px,calc(100% - 24px));max-height:90vh;overflow:auto;overscroll-behavior:contain}.drill h3{margin:0}.drill-tools{margin:18px 0}.drill select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;padding:6px}.drill .choices{margin-bottom:12px}.drill .choices label{font-size:.93rem}.drill .choices .input{margin-top:4px}.drill pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:.55em 0}.drill h2{margin:12px 0 16px}@media(max-width:420px){.drill-actions{gap:4px}.drill-actions button{padding:6px;font-size:.85rem}}
